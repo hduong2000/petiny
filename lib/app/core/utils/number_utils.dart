@@ -1,0 +1,26 @@
+import 'package:intl/intl.dart';
+
+abstract class NumberUtils {
+  static NumberFormat numberFormat = NumberFormat();
+
+  static String vnd(double? value) {
+    if (value == null) return '-';
+    return "${numberFormat.format(value)}";
+  }
+
+  
+
+  static String intToVnd(int? value) {
+    if (value == null) return '-';
+    return "${numberFormat.format(value)}";
+  }
+
+  static String vndd(double? value) {
+    if (value == null) return '-';
+    if (value > 0) {
+      return "+${numberFormat.format(value)}";
+    } else {
+      return "${numberFormat.format(value)}";
+    }
+  }
+}
